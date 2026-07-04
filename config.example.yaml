@@ -1,0 +1,29 @@
+# webpush-relay configuration.
+#
+# Load path is controlled by the WEBPUSH_RELAY_CONFIG env var (default
+# /etc/webpush-relay/config). It may point at a single file, or a directory
+# of files that get deep-merged together in filename order.
+#
+# APNs and FCM are independently optional: leave either block empty (or
+# unconfigured) to run with only the other provider. The corresponding
+# routes (/apns/... or /fcm/...) will respond 503 until configured.
+
+server:
+  listenAddr: ":8000"
+  logLevel: "info" # debug | info | warn | error
+
+apns:
+  # Token-based (JWT) auth, NOT the legacy p12 certificate. Generate a .p8
+  # key in App Store Connect (Certificates, Identifiers & Profiles > Keys).
+  keyPath: "/etc/webpush-relay/AuthKey_XXXXXXXXXX.p8"
+  # keyBase64: ""      # alternative to keyPath: base64-encoded .p8 contents
+  keyID: "XXXXXXXXXX"
+  teamID: "XXXXXXXXXX"
+  topic: "world.concrnt.app" # apns-topic: the app's bundle ID
+
+fcm:
+  # Firebase service account JSON (Project settings > Service accounts >
+  # Generate new private key).
+  credentialsPath: "/etc/webpush-relay/firebase-service-account.json"
+  # credentialsBase64: "" # alternative to credentialsPath
+  dryRun: false # when true, validates FCM tokens without delivering (testing)

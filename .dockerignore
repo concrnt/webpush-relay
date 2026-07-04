@@ -1,0 +1,4 @@
+.git
+.gitignore
+*.md
+config.example.yaml
